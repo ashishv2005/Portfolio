@@ -114,7 +114,124 @@ a {
   bottom: -7px;
 }
 
+.skills-bck {
+  font-size: 100px;
+  top: -25px;
+  right: 245px;
+}
+
+.expertise-bck {
+  font-size: 100px;
+  left: 254px;
+  bottom: -7px;
+}
+
+.services-bck {
+  font-size: 100px;
+  bottom: -7px;
+  left: -130px;
+}
+
+.contact-bck {
+  font-size: 100px;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.projects-bck {
+  font-size: 100px;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.timeline-dashed {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 8px,
+    rgba(255, 173, 0, 0.85) 8px,
+    rgba(255, 173, 0, 0.85) 16px
+  );
+  opacity: 0.6;
+}
+
+.timeline-icon-3d {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 173, 0, 0.3);
+  transform: perspective(100px) rotateX(5deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-icon-3d:hover {
+  transform: perspective(100px) rotateX(0deg) scale(1.1);
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.4),
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 173, 0, 0.5),
+    0 0 20px rgba(255, 173, 0, 0.3);
+}
+
 @keyframes twinkle {
   0%, 100% { opacity: 0.8; }
   50% { opacity: 1; }
+}
+
+.tech-tools-bck {
+  font-size: 100px;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 30s linear infinite;
+}
+
+.arrow-line-left,
+.arrow-line-right {
+  width: 48px;
+  height: 2px;
+  position: relative;
+  background: rgba(74, 118, 143, 0.5);
+}
+
+.arrow-line-left {
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.arrow-line-right {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }

@@ -1,129 +1,122 @@
+'use client'
+
 const Skills = () => {
   const skillCategories = [
     {
-      title: 'Frontend Development',
-      skills: [
-        { name: 'React', level: 90 },
-        { name: 'Next.js', level: 85 },
-        { name: 'TypeScript', level: 80 },
-        { name: 'Tailwind CSS', level: 95 },
-        { name: 'HTML/CSS', level: 90 }
-      ]
-    },
-    {
       title: 'Backend Development',
-      skills: [
-        { name: 'Node.js', level: 75 },
-        { name: 'Express.js', level: 70 },
-        { name: 'Python', level: 65 },
-        { name: 'PostgreSQL', level: 70 },
-        { name: 'MongoDB', level: 65 }
-      ]
+      icon: '⚙️',
+      skills: ['Node.js', 'Express.js', 'REST APIs', 'Microservices', 'Authentication & Security'],
+      gradient: 'from-secondary/20 to-primary/10',
+      borderColor: 'border-secondary/30'
     },
     {
-      title: 'Tools & Others',
-      skills: [
-        { name: 'Git', level: 85 },
-        { name: 'Docker', level: 60 },
-        { name: 'AWS', level: 55 },
-        { name: 'Figma', level: 75 },
-        { name: 'Agile', level: 80 }
-      ]
+      title: 'Database Design & Management',
+      icon: '🗄️',
+      skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Firebase'],
+      gradient: 'from-primary/20 to-secondary/10',
+      borderColor: 'border-secondary/30'
+    },
+    {
+      title: 'Frontend Development',
+      icon: '🎨',
+      skills: ['React', 'Angular', 'Next.js', 'Responsive UI'],
+      gradient: 'from-secondary/20 to-primary/20',
+      borderColor: 'border-secondary/30'
+    },
+    {
+      title: 'Deployment & DevOps',
+      icon: '🚀',
+      skills: ['CI/CD', 'Docker', 'AWS', 'Nginx', 'Vercel', 'Firebase Hosting'],
+      gradient: 'from-primary/20 to-secondary/20',
+      borderColor: 'border-secondary/30'
+    },
+    {
+      title: 'Agile & Collaboration',
+      icon: '🤝',
+      skills: ['Git/GitHub/GitLab', 'Jira', 'Scrum', 'Teamwork'],
+      gradient: 'from-secondary/20 to-primary/20',
+      borderColor: 'border-secondary/30'
     }
   ]
 
   return (
     <section id="skills" className="py-20 bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Title with Background Effect */}
+        <div className="text-center mb-16 relative">
+          <div className="relative inline-block">
+            {/* Background Text Effect */}
+            <div className="absolute inset-0 text-8xl md:text-9xl font-bold text-white/5 select-none">
+              <span className="absolute skills-bck w-[450px]">SKILLS &</span>
+              <span className="absolute expertise-bck">EXPERTISE</span>
+            </div>
+            
+            {/* Main Title */}
+            <h2 className="text-4xl md:text-5xl font-bold relative z-10">
+              <span className="text-primary">SKILLS</span>
+              <span className="text-white/60"> & EXPERTISE</span>
+            </h2>
+            
+            {/* Underline */}
+            <div className="w-24 h-1 bg-primary mx-auto mt-4"></div>
+          </div>
+        </div>
+        
+        {/* Description */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Skills & Expertise
-          </h2>
-          <div className="w-24 h-1 bg-primary mx-auto mb-4"></div>
           <p className="text-lg text-white/80 max-w-2xl mx-auto">
-            I've worked with a variety of technologies and tools to create amazing digital experiences. 
-            Here are some of my key skills and proficiency levels.
+            A comprehensive overview of my technical skills and expertise across various domains of software development.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, categoryIndex) => (
-            <div key={categoryIndex} className="bg-darker border border-secondary/20 rounded-xl p-6 shadow-lg">
-              <h3 className="text-xl font-semibold text-white mb-6 text-center">
-                {category.title}
-              </h3>
+        {/* Skills Grid */}
+        <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {skillCategories.map((category, index) => (
+            <div
+              key={index}
+              className={`group relative bg-darker border ${category.borderColor} rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 overflow-hidden`}
+            >
+              {/* Background Gradient Effect */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${category.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
               
-              <div className="space-y-6">
-                {category.skills.map((skill, skillIndex) => (
-                  <div key={skillIndex}>
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-sm font-medium text-white/90">
-                        {skill.name}
-                      </span>
-                      <span className="text-sm text-white/60">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-dark rounded-full h-2">
-                      <div 
-                        className="bg-gradient-to-r from-primary to-secondary h-2 rounded-full transition-all duration-1000 ease-out"
-                        style={{ width: `${skill.level}%` }}
-                      ></div>
-                    </div>
+              {/* Content */}
+              <div className="relative z-10">
+                {/* Category Header */}
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="text-4xl transform group-hover:scale-110 transition-transform duration-300">
+                    {category.icon}
                   </div>
-                ))}
+                  <h3 className="text-xl font-semibold text-white group-hover:text-primary transition-colors duration-300">
+                    {category.title}
+                  </h3>
+                </div>
+
+                {/* Skills List */}
+                <div className="flex flex-wrap gap-2.5">
+                  {category.skills.map((skill, skillIndex) => (
+                    <span
+                      key={skillIndex}
+                      className="px-3 py-1.5 bg-dark/50 border border-secondary/20 text-white/90 rounded-lg text-sm font-medium hover:bg-primary/20 hover:border-primary/50 hover:text-primary transition-all duration-300 cursor-default"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
+
+              {/* Decorative Corner Accent */}
+              <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>
           ))}
         </div>
 
-        {/* Additional Skills Grid */}
-        <div className="mt-16">
-          <h3 className="text-2xl font-semibold text-white text-center mb-8">
-            Other Technologies
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {[
-              'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Angular',
-              'Node.js', 'Express', 'Python', 'Django', 'PostgreSQL', 'MongoDB',
-              'Redis', 'GraphQL', 'REST API', 'Webpack', 'Vite', 'Jest',
-              'Cypress', 'Docker', 'AWS', 'Vercel', 'Netlify', 'GitHub'
-            ].map((tech, index) => (
-              <div 
-                key={index}
-                className="bg-darker border border-secondary/20 rounded-lg p-4 text-center shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105"
-              >
-                <span className="text-sm font-medium text-white/90">
-                  {tech}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Certifications */}
+        {/* Additional Info Section */}
         <div className="mt-16 text-center">
-          <h3 className="text-2xl font-semibold text-white mb-8">
-            Certifications
-          </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: 'AWS Certified Developer', issuer: 'Amazon Web Services', year: '2023' },
-              { name: 'React Developer', issuer: 'Meta', year: '2023' },
-              { name: 'Google Cloud Professional', issuer: 'Google', year: '2022' }
-            ].map((cert, index) => (
-              <div key={index} className="bg-darker border border-secondary/20 rounded-lg p-6 shadow-lg">
-                <h4 className="font-semibold text-white mb-2">
-                  {cert.name}
-                </h4>
-                <p className="text-sm text-white/80 mb-1">
-                  {cert.issuer}
-                </p>
-                <p className="text-xs text-white/60">
-                  {cert.year}
-                </p>
-              </div>
-            ))}
+          <div className="inline-flex items-center gap-3 px-6 py-3 bg-darker border border-secondary/20 rounded-full">
+            <span className="text-primary text-lg">💡</span>
+            <p className="text-white/80 text-sm md:text-base">
+              Continuously learning and adapting to new technologies and best practices
+            </p>
           </div>
         </div>
       </div>
@@ -132,3 +125,4 @@ const Skills = () => {
 }
 
 export default Skills
+

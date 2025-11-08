@@ -47,11 +47,27 @@ const Contact = () => {
   return (
     <section id="contact" className="py-20 bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Title with Background Effect */}
+        <div className="text-center mb-16 relative">
+          <div className="relative inline-block">
+            {/* Background Text Effect */}
+            <div className="absolute inset-0 text-8xl md:text-9xl font-bold text-white/5 select-none">
+              <span className="absolute contact-bck">GET IN TOUCH</span>
+            </div>
+            
+            {/* Main Title */}
+            <h2 className="text-4xl md:text-5xl font-bold relative z-10">
+              <span className="text-primary">GET IN</span>
+              <span className="text-white/60"> TOUCH</span>
+            </h2>
+            
+            {/* Underline */}
+            <div className="w-24 h-1 bg-primary mx-auto mt-4"></div>
+          </div>
+        </div>
+        
+        {/* Description */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Get In Touch
-          </h2>
-          <div className="w-24 h-1 bg-primary mx-auto mb-4"></div>
           <p className="text-lg text-white/80 max-w-2xl mx-auto">
             I'm always interested in hearing about new opportunities and exciting projects. 
             Feel free to reach out if you'd like to collaborate or just say hello!

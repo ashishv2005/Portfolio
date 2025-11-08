@@ -3,189 +3,170 @@
 import { useState } from 'react'
 
 const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState('all')
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   const projects = [
     {
       id: 1,
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce platform built with Next.js, featuring user authentication, payment processing, and admin dashboard.',
+      title: 'GSM-ERP',
+      description: 'A comprehensive container management and transportation ERP system with multi-role panels and real-time container tracking.',
       image: '/api/placeholder/400/300',
-      category: 'web',
-      technologies: ['Next.js', 'TypeScript', 'Stripe', 'PostgreSQL'],
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: true
+      technologies: ['Angular', 'TypeScript', 'NodeJS', 'MySQL', 'AWS'],
     },
     {
       id: 2,
-      title: 'Task Management App',
-      description: 'A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.',
+      title: 'ANTALGO',
+      description: 'A cybersecurity platform that scans websites to identify underlying technologies, with features for credit management, notifications, and Stripe-based payments.',
       image: '/api/placeholder/400/300',
-      category: 'web',
-      technologies: ['React', 'Node.js', 'Socket.io', 'MongoDB'],
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: true
+      technologies: ['Angular', 'NodeJS', 'MySQL', 'Stripe', 'Docker'],
     },
     {
       id: 3,
-      title: 'Weather Dashboard',
-      description: 'A beautiful weather dashboard with location-based forecasts, interactive maps, and detailed weather analytics.',
+      title: 'PICKY-PIGS',
+      description: 'A QR-based restaurant ordering platform with smart search and Stripe payment integration.',
       image: '/api/placeholder/400/300',
-      category: 'web',
-      technologies: ['Vue.js', 'OpenWeather API', 'Chart.js', 'Vite'],
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: false
+      technologies: ['ReactJS', 'NodeJS', 'MongoDB', 'Stripe', 'Digital-Ocean'],
     },
     {
       id: 4,
-      title: 'Mobile Fitness App',
-      description: 'A cross-platform mobile fitness application with workout tracking, progress analytics, and social features.',
+      title: 'DIVEROID',
+      description: 'A scuba diving system that tracks dives, media, and environmental data through connected diving devices.',
       image: '/api/placeholder/400/300',
-      category: 'mobile',
-      technologies: ['React Native', 'Firebase', 'Redux', 'Expo'],
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: false
+      technologies: ['NodeJS', 'Angular', 'MySQL', 'AWS'],
     },
     {
       id: 5,
-      title: 'Portfolio Website',
-      description: 'A modern, responsive portfolio website showcasing creative work with smooth animations and interactive elements.',
+      title: 'MOSHUN',
+      description: 'A platform that enables users to build and deploy web projects easily using simple HTML, CSS, and JavaScript sections.',
       image: '/api/placeholder/400/300',
-      category: 'web',
-      technologies: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'TypeScript'],
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: false
-    },
-    {
-      id: 6,
-      title: 'AI Chat Application',
-      description: 'An intelligent chat application powered by AI, featuring natural language processing and conversation history.',
-      image: '/api/placeholder/400/300',
-      category: 'ai',
-      technologies: ['Python', 'OpenAI API', 'FastAPI', 'Redis'],
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: false
+      technologies: ['ReactJS', 'NodeJS', 'MongoDB', 'TypeScript', 'AWS'],
     }
   ]
 
-  const filters = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'web', label: 'Web Development' },
-    { id: 'mobile', label: 'Mobile Apps' },
-    { id: 'ai', label: 'AI/ML' }
-  ]
+  const nextProject = () => {
+    setCurrentIndex((prev) => (prev + 1) % projects.length)
+  }
 
-  const filteredProjects = activeFilter === 'all' 
-    ? projects 
-    : projects.filter(project => project.category === activeFilter)
+  const prevProject = () => {
+    setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length)
+  }
 
   return (
-    <section id="portfolio" className="py-20 bg-darker">
+    <section id="portfolio" className="py-20 bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Title with Background Effect */}
+        <div className="text-center mb-16 relative">
+          <div className="relative inline-block">
+            {/* Background Text Effect */}
+            <div className="absolute inset-0 text-8xl md:text-9xl font-bold text-white/5 select-none">
+              <span className="absolute projects-bck">PROJECTS</span>
+            </div>
+            
+            {/* Main Title */}
+            <h2 className="text-4xl md:text-5xl font-bold relative z-10">
+              <span className="text-primary">PROJECTS</span>
+            </h2>
+            
+            {/* Underline */}
+            <div className="w-24 h-1 bg-primary mx-auto mt-4"></div>
+          </div>
+        </div>
+        
+        {/* Description */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Featured Projects
-          </h2>
-          <div className="w-24 h-1 bg-primary mx-auto mb-4"></div>
           <p className="text-lg text-white/80 max-w-2xl mx-auto">
             Here are some of my recent projects that showcase my skills and passion for creating 
             innovative digital solutions.
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {filters.map((filter) => (
-            <button
-              key={filter.id}
-              onClick={() => setActiveFilter(filter.id)}
-              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-                activeFilter === filter.id
-                  ? 'bg-gradient-to-r from-secondary to-primary text-white shadow-lg'
-                  : 'bg-dark border border-secondary/20 text-white/80 hover:text-white hover:border-secondary'
-              }`}
+        {/* Projects Carousel */}
+        <div className="relative w-full max-w-5xl mx-auto">
+          {/* Carousel Container */}
+          <div className="relative overflow-hidden">
+            <div 
+              className="flex transition-transform duration-700 ease-in-out"
+              style={{ transform: `translateX(-${currentIndex * 100}%)` }}
             >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="bg-dark border border-secondary/20 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            >
-              {/* Project Image */}
-              <div className="relative h-48 bg-gradient-to-br from-secondary to-darker">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-4xl text-white/60">
-                    🚀
+              {projects.map((project) => (
+                <div key={project.id} className="min-w-full flex-shrink-0">
+                  <div className="relative w-[400px] h-[400px] mx-auto mt-[140px]">
+                    {/* Glowing Effect */}
+                    <div
+                      className="h-[150px] w-[150px] rounded-full absolute top-[-75px] right-0 transition-opacity duration-500"
+                      style={{
+                        background: 'radial-gradient(circle, rgb(74 118 143) 0%, rgb(74 118 143) 40%, rgb(74 118 143) 80%)',
+                        filter: 'blur(40px)',
+                        opacity: 0.7,
+                      }}
+                    />
+                    
+                    {/* 3D Border Effect - Left and Bottom */}
+                    <div className="h-[300px] w-[300px] rounded-2xl border-[3px] border-secondary/20 absolute top-10 left-0" />
+                    
+                    {/* Project Card */}
+                    <div className="h-[300px] w-[300px] rounded-2xl flex items-center justify-center border border-secondary/20 bg-white/10 backdrop-blur-md shadow-lg absolute top-0 left-7 transition-all duration-500 group hover:scale-105">
+                      <div className="text-7xl text-white/30 group-hover:text-white/50 transition-all duration-500">
+                        🚀
+                      </div>
+                    </div>
+                    
+                    {/* Project Name */}
+                    <h2 className="text-2xl md:text-5xl font-bold w-80 absolute top-16 left-[-150px] transition-all duration-500">
+                      <span className="text-white/80">{project.title}</span>
+                    </h2>
+                    
+                    {/* Project Description */}
+                    <p className="text-white/80 w-80 absolute top-[200px] left-[-150px] text-sm transition-all duration-500">
+                      {project.description}
+                    </p>
+                    
+                    {/* View More Button */}
+                    <button className="absolute top-[285px] right-[30px] bg-gradient-to-r from-secondary/80 to-primary/80 hover:from-secondary hover:to-primary text-white text-xs py-2 px-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center gap-1 group/btn">
+                      <span>EXPLORE MORE</span>
+                      <svg className="w-3 h-3 transform group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
                   </div>
                 </div>
-                {project.featured && (
-                  <div className="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">
-                    Featured
-                  </div>
-                )}
-              </div>
-
-              {/* Project Content */}
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-white mb-3">
-                  {project.title}
-                </h3>
-                <p className="text-white/70 mb-4 line-clamp-3">
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-darker border border-secondary/20 text-white/80 rounded-full text-xs font-medium"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Project Links */}
-                <div className="flex gap-4">
-                  <a
-                    href={project.liveUrl}
-                    className="flex-1 bg-gradient-to-r from-secondary to-primary text-white text-center py-2 px-4 rounded-lg font-medium hover:opacity-90 transition-colors duration-300"
-                  >
-                    Live Demo
-                  </a>
-                  <a
-                    href={project.githubUrl}
-                    className="flex-1 border border-secondary/20 text-white/80 text-center py-2 px-4 rounded-lg font-medium hover:text-white hover:border-secondary transition-colors duration-300"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* View More Button */}
-        <div className="text-center mt-12">
-          <button className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-secondary to-primary text-white rounded-lg font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105">
-            View All Projects
-            <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          {/* Navigation Arrows */}
+          <button
+            onClick={prevProject}
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full border-2 border-white/30 hover:border-white/60 bg-dark/70 backdrop-blur-sm flex items-center justify-center transition-all duration-300 hover:scale-110 z-30 group"
+          >
+            <svg className="w-6 h-6 text-white transform group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
+
+          <button
+            onClick={nextProject}
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full border-2 border-white/30 hover:border-white/60 bg-dark/70 backdrop-blur-sm flex items-center justify-center transition-all duration-300 hover:scale-110 z-30 group"
+          >
+            <svg className="w-6 h-6 text-white transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* Project Indicators */}
+          <div className="flex justify-center gap-2 mt-8">
+            {projects.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === currentIndex 
+                    ? 'w-8 bg-primary' 
+                    : 'w-2 bg-white/30 hover:bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,3 @@
-import SkillsCircular from './SkillsCircular'
-
 const About = () => {
   return (
     <section id="about" className="py-20 bg-dark">
@@ -63,9 +61,6 @@ const About = () => {
             </div>
           </div>
         </div>
-
-        {/* Skills Section */}
-        <SkillsCircular />
       </div>
     </section>
   )
