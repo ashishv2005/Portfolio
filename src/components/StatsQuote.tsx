@@ -2,14 +2,27 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+type StatKey = 'experience' | 'clients' | 'projects'
+
+type StatConfig = {
+  value: number
+  label: string
+  key: StatKey
+  suffix?: string
+}
+
 const StatsQuote = () => {
-  const [counters, setCounters] = useState({ experience: 0, clients: 0, projects: 0 })
+  const [counters, setCounters] = useState<Record<StatKey, number>>({
+    experience: 0,
+    clients: 0,
+    projects: 0
+  })
   const hasAnimated = useRef(false)
 
-  const stats: Array<{ value: number; label: string; key: 'experience' | 'clients' | 'projects' }> = [
-    { value: 2, label: "Years' of Experience", key: 'experience' },
-    { value: 28, label: 'Satisfied Clients', key: 'clients' },
-    { value: 21, label: 'Project Completed', key: 'projects' }
+  const stats: StatConfig[] = [
+    { value: 5, label: 'Years of Experience', key: 'experience', suffix: 'yrs' },
+    { value: 15, label: 'Satisfied Clients', key: 'clients', suffix: '+' },
+    { value: 21, label: 'Projects Completed', key: 'projects', suffix: '+' }
   ]
 
   useEffect(() => {
@@ -71,7 +84,7 @@ const StatsQuote = () => {
             You can't use up creativity the more you use, more you have in your significant mind.
           </h2>
           <p className="text-white/70 text-sm md:text-base leading-relaxed max-w-3xl">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non pellentesque diam. Vivamus malesuada ullamcorper magna. Proin eget maximus nibh.
+            Fueled by curiosity and a passion for innovation, I strive to turn complex problems into elegant solutions. With every project, I push the boundaries of creativity and technology to deliver exceptional digital experiences.
           </p>
         </div>
 
@@ -81,7 +94,12 @@ const StatsQuote = () => {
             <div key={index} className="flex items-center gap-3 md:gap-4">
               {/* Large Number */}
               <div className="text-5xl md:text-6xl lg:text-7xl font-bold text-primary leading-none">
-                {counters[stat.key]}
+                <span>{counters[stat.key]}</span>
+                {/* {stat.suffix && (
+                  <span className="ml-1 text-3xl md:text-4xl font-semibold text-primary/80">
+                    {stat.suffix}
+                  </span>
+                )} */}
               </div>
               {/* Label */}
               <div className="text-white text-sm md:text-base font-medium whitespace-nowrap">

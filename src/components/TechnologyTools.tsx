@@ -65,7 +65,7 @@ const TechnologyTools = () => {
   ]
 
   return (
-    <section id="technology-tools" className="py-20 bg-dark">
+    <section id="tools & technology" className="py-20 bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title with Background Effect */}
         <div className="text-center mb-16 relative">

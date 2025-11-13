@@ -26,7 +26,7 @@ const About = () => {
           {/* Left Column - Profile Image */}
           <div className="flex justify-center">
             <div className="w-96 h-96 rounded-2xl overflow-hidden border-2 border-secondary/20 shadow-xl">
-              <img src="/profile.png" alt="profile_pic" />
+              <img src="/profile.png" alt="Ajay Vaghela profile picture" />
             </div>
           </div>
 
@@ -34,30 +34,35 @@ const About = () => {
           <div className="space-y-6">
             <div>
               <h3 className="text-3xl md:text-4xl font-bold text-white mb-2">
-                Hi There! I'm Ajay Vaghela
+                Hi, I am <span className="text-primary">Ajay Vaghela</span>
               </h3>
               <div className="flex flex-col mb-4">
-                <span className="text-xl font-semibold text-primary">Frontend Developer</span>
+                <span className="text-xl font-semibold text-primary">Software Engineer</span>
                 <div className="w-16 h-0.5 bg-primary"></div>
               </div>
             </div>
             
             <p className="text-lg text-white/70 font-light leading-relaxed text-justify">
-              I am a skilled web front-end developer and designer, passionate about creating visually appealing and user-friendly websites. With a strong eye for design and a knack for coding, I bring creative solutions to the digital world.
+              As a solutions-driven software engineer specializing in full-stack MEAN & MERN development, I thrive on architecting robust, scalable applications that blend efficiency with elegant user experiences. My expertise spans building cloud-integrated, real-time systems using Node.js, React, Angular, and AWS, allowing me to transform ambitious ideas into polished, high-impact products.
             </p>
 
             <p className="text-lg text-white/70 font-light leading-relaxed text-justify">
-              I'm passionate about creating responsive, intuitive, and visually captivating digital interfaces, making it my mission to provide seamless user experiences. With a commitment to staying updated on the latest industry trends, I am dedicated to delivering top-notch web solutions that exceed expectations and leave a lasting impact.
+              I’m passionate about leveraging cutting-edge technology, design thinking, and a strong engineering mindset to solve complex problems. My approach combines technical proficiency with creativity, ensuring that every project I undertake delivers innovation, reliability, and a seamless user journey.
             </p>
 
             {/* Download CV Button */}
             <div className="pt-4">
-              <button className="inline-flex items-center px-8 py-2 bg-primary text-white rounded-lg font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg">
+              <a
+                href="/resume/RESUME.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-8 py-2 bg-primary text-white rounded-lg font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg"
+              >
                 Download CV
                 <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
         </div>

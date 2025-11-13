@@ -42,7 +42,7 @@ const Navigation = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-8">
-              {['home', 'about', 'services', 'portfolio'].map((item) => (
+              {['home', 'about', 'services', 'tools & technology', 'projects'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
