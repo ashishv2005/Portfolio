@@ -100,7 +100,7 @@ const Navigation = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-darker/95 backdrop-blur-md rounded-lg mt-2">
-              {['home', 'about', 'services', 'portfolio'].map((item) => (
+              {['home', 'about', 'services', 'tools & technology', 'projects'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
