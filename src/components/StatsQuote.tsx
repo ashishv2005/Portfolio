@@ -20,7 +20,7 @@ const StatsQuote = () => {
   const hasAnimated = useRef(false)
 
   const stats: StatConfig[] = [
-    { value: 5, label: 'Years of Experience', key: 'experience', suffix: 'yrs' },
+    { value: 4, label: 'Years of Experience', key: 'experience', suffix: 'yrs' },
     { value: 15, label: 'Satisfied Clients', key: 'clients', suffix: '+' },
     { value: 21, label: 'Projects Completed', key: 'projects', suffix: '+' }
   ]
