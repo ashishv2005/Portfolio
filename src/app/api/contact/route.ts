@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 import { sendContactEmail, ContactFormPayload } from '@/lib/email'
 
+export const dynamic = "force-dynamic";
 export const runtime = 'nodejs'
 
 type ValidationErrors = Partial<Record<keyof ContactFormPayload, string>>
