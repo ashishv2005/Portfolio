@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "source": ".",
+    "source": "ashish-portfolio-3eef6",
     "ignore": [
       "firebase.json",
       "**/.*",

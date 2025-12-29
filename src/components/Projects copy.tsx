@@ -86,12 +86,12 @@ const Projects = () => {
             className="h-[150px] w-[150px] rounded-full absolute top-[-75px] right-0"
             style={{
               background: 'linear-gradient(to bottom, var(--tw-gradient-stops))',
-              // Tailwind secondary is assumed to be #FFAD00 and primary #2563eb or similar
+              // Tailwind secondary is assumed to be #4A768F and primary #2563EB or similar
               // If you want to use Tailwind values, replace below with their respective CSS variables
               // You can also use tw classes instead of inline style if preferred
-              '--tw-gradient-from': '#FFAD00',
-              '--tw-gradient-to': '#2563eb',
-              '--tw-gradient-stops': '#FFAD00, #2563eb',
+              '--tw-gradient-from': '#2563EB',
+              '--tw-gradient-to': '#3B82F6',
+              '--tw-gradient-stops': '#2563EB, #3B82F6',
               backdropFilter: 'blur(50px)',
               WebkitBackdropFilter: 'blur(50px)',
               opacity: 0.50,
@@ -133,7 +133,7 @@ const Projects = () => {
               <div className="relative h-56 bg-gradient-to-br from-secondary/40 via-secondary/20 to-darker overflow-hidden">
                 {/* Decorative Pattern */}
                 <div className="absolute inset-0 opacity-10">
-                  <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,173,0,0.1),transparent_50%)]"></div>
+                  <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(37,99,235,0.1),transparent_50%)]"></div>
                 </div>
                 
                 {/* Icon/Image Placeholder */}

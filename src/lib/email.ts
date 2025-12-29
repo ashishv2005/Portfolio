@@ -53,7 +53,7 @@ const getEnvConfig = (): MailEnvConfig => {
             pass: process.env.SMTP_PASSWORD!
         },
         from: process.env.CONTACT_FROM_EMAIL ?? process.env.SMTP_USER!,
-        to: process.env.CONTACT_RECIPIENT ?? 'ajayv6583@gmail.com'
+        to: process.env.CONTACT_RECIPIENT ?? 'ashishv1303@gmail.com'
     }
 }
 
@@ -101,24 +101,25 @@ const buildHtmlTemplate = ({
       <style>
         body {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-          background-color: #f9fafb;
+          background-color: #050816;
           margin: 0;
-          padding: 0;
-          color: #111827;
+          padding: 24px;
+          color: #e2e8f0;
         }
         .container {
           max-width: 600px;
-          margin: 32px auto;
-          background: #ffffff;
-          border-radius: 12px;
-          border: 1px solid #e5e7eb;
-          box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+          margin: 0 auto;
+          background: #0f172a;
+          border-radius: 16px;
+          border: 1px solid #1f2937;
+          box-shadow: 0 25px 50px rgba(15, 23, 42, 0.45);
           overflow: hidden;
         }
         .header {
-          background: linear-gradient(135deg, #06b6d4, #2563eb);
-          color: #ffffff;
-          padding: 28px 32px;
+          background: linear-gradient(135deg, #0ea5e9, #6366f1);
+          color: #f8fafc;
+          padding: 32px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
         .header h1 {
           margin: 0;
@@ -128,11 +129,12 @@ const buildHtmlTemplate = ({
         .content {
           padding: 32px;
           line-height: 1.6;
+          background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 60%);
         }
         .label {
           font-size: 14px;
           font-weight: 600;
-          color: #6b7280;
+          color: #94a3b8;
           text-transform: uppercase;
           letter-spacing: 0.08em;
           margin-bottom: 4px;
@@ -140,22 +142,29 @@ const buildHtmlTemplate = ({
         .value {
           font-size: 16px;
           margin-bottom: 18px;
-          color: #111827;
+          color: #f8fafc;
         }
         .message {
           margin-top: 12px;
           padding: 20px;
-          background: #f9fafb;
-          border-radius: 10px;
-          border: 1px solid #e5e7eb;
+          background: rgba(15, 23, 42, 0.9);
+          border-radius: 12px;
+          border: 1px solid #1d4ed8;
           white-space: pre-wrap;
+          color: #cbd5f5;
+          box-shadow: inset 0 0 25px rgba(37, 99, 235, 0.12);
         }
         .footer {
           padding: 24px 32px;
-          background: #f3f4f6;
+          background: #0b1220;
           font-size: 14px;
-          color: #6b7280;
+          color: #94a3b8;
           text-align: center;
+          border-top: 1px solid #1f2937;
+        }
+        a {
+          color: #38bdf8;
+          text-decoration: none;
         }
       </style>
     </head>
@@ -174,9 +183,7 @@ const buildHtmlTemplate = ({
             <div class="label">Email</div>
             <div class="value"><a href="mailto:${escapeHtml(
     email
-)}" style="color: #2563eb; text-decoration: none;">${escapeHtml(
-    email
-)}</a></div>
+)}">${escapeHtml(email)}</a></div>
           </div>
           <div>
             <div class="label">Subject</div>

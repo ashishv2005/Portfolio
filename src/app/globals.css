@@ -1,23 +1,19 @@
+/* TAILWIND IMPORTS */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* GOOGLE FONT */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
+/* ROOT VARIABLES */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
+/* RESET */
 * {
   box-sizing: border-box;
   padding: 0;
@@ -28,172 +24,357 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
+/* BACKGROUND GRADIENT */
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: radial-gradient(
+      circle at 30% 20%,
+      rgba(56, 189, 248, 0.05),
+      transparent 30%
+    ),
+    linear-gradient(to bottom, #020617, #0f172a 60%, #020617);
 }
 
+/* LINKS */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}
-
-/* Custom scrollbar */
+/* CUSTOM SCROLLBAR */
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #0f172a;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #475569;
   border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #64748b;
 }
 
-/* Mountain Background (fallback) */
-.mountain-bg {
-  background: linear-gradient(to bottom, #0C1429 0%, #1E2943 50%, #0C1429 100%);
+/* ------------------------------------------------------------- */
+/* 🔥 MAGIC EFFECTS + ANIMATIONS (HERO + ABOUT sections)          */
+/* ------------------------------------------------------------- */
+
+/* Fade-up */
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.9s ease-out forwards;
+}
+
+/* Fade-down */
+@keyframes fade-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-down {
+  animation: fade-down 0.9s ease-out forwards;
+}
+
+/* Title reveal */
+@keyframes title-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-title-reveal {
+  animation: title-reveal 0.9s ease-out forwards;
+}
+
+/* Text shine effect */
+@keyframes text-shine {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.hero-text-shine {
+  animation: text-shine 4s linear infinite;
+  background-size: 250% 250%;
+}
+
+/* Soft pulsing blurred orbs */
+@keyframes pulse-slow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.85;
+  }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 4.5s ease-in-out infinite;
+}
+
+/* Scroll indicator dot */
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+.hero-scroll-dot {
+  animation: scroll-dot 1.5s ease-out infinite;
+}
+
+/* Bounce slow */
+@keyframes bounce-slow {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -7px);
+  }
+}
+.animate-bounce-slow {
+  animation: bounce-slow 2.6s ease-in-out infinite;
+}
+
+/* Green ping dot (badge) */
+@keyframes ping-dot {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.animate-ping-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.8);
+  animation: ping-dot 1.3s infinite;
+}
+
+/* Border glow effect */
+@keyframes border-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 70px rgba(56, 189, 248, 0.6);
+  }
+}
+.hero-border-glow {
+  animation: border-glow 3.8s infinite ease-in-out;
+}
+
+/* ABOUT PROFILE GLOW */
+/* @keyframes aboutGlowAnim {
+  0%,
+  100% {
+    box-shadow: 0 0 45px rgba(56, 189, 248, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 85px rgba(56, 189, 248, 0.7);
+  }
+}
+.about-glow {
+  animation: aboutGlowAnim 4s ease-in-out infinite;
+} */
+/* --- NEON GLASS RING ANIMATION --- */
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.glass-ring-container {
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
 }
 
-.mountain-bg::before {
-  content: '';
+/* Layer 1: The visible spinning ring */
+.glass-ring-container::before {
+  content: "";
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 40%;
-  background: 
-    radial-gradient(ellipse at 20% 80%, #4A768F 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, #4A768F 0%, transparent 50%),
-    linear-gradient(to top, #0C1429 0%, transparent 100%);
-  clip-path: polygon(0 100%, 100% 100%, 100% 60%, 80% 40%, 60% 60%, 40% 30%, 20% 50%, 0 60%);
+  inset: -5px; /* Controls thickness of the ring */
+  border-radius: 50%;
+  /* EXACT COLORS FROM VIDEO: Cyan -> Blue -> Purple -> Pink */
+  background: conic-gradient(
+    from 0deg,
+    #06b6d4,
+    /* Cyan */ #3b82f6,
+    /* Blue */ #8b5cf6,
+    /* Purple */ #d946ef,
+    /* Pink */ #06b6d4 /* Back to Cyan to close the loop */
+  );
+  animation: spin 4s linear infinite;
+  z-index: -1;
 }
 
-/* Stars effect */
-.stars {
+/* Layer 2: The "Glass Glow" blur effect behind it */
+.glass-ring-container::after {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-repeat: repeat;
-  background-size: 200px 100px;
-  animation: twinkle 4s ease-in-out infinite;
+  inset: -5px;
+  border-radius: 50%;
+  background: inherit; /* Uses the same gradient colors */
+  filter: blur(20px); /* Heavy blur to create the light glow */
+  opacity: 0.7;
+  animation: spin 4s linear infinite;
+  z-index: -2;
 }
 
+/* Optional: Adds a glossy shine on top of the image to look like a glass lens */
+.glass-lens-effect {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    transparent 51%,
+    transparent 100%
+  );
+  pointer-events: none; /* Lets you click through it */
+  z-index: 20;
+}
+
+/* ------------------------------------------------------------- */
+/* BACKGROUND TEXT Classes (ABOUT, SKILLS...)                    */
+/* ------------------------------------------------------------- */
+
+.about-bck,
+.me-bck,
+.skills-bck,
+.expertise-bck,
+.services-bck,
+.contact-bck,
+.projects-bck,
+.tech-tools-bck {
+  position: absolute;
+  white-space: nowrap;
+  font-weight: 800;
+  opacity: 0.055;
+  letter-spacing: 4px;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Adjust individual background text sizes */
 .about-bck {
   font-size: 100px;
   top: -25px;
   right: 45px;
 }
-
 .me-bck {
   font-size: 100px;
-  left: 235px;
   bottom: -7px;
+  left: 235px;
 }
-
 .skills-bck {
   font-size: 100px;
   top: -25px;
-  right: 245px;
+  right: 180px;
 }
-
 .expertise-bck {
   font-size: 100px;
-  left: 254px;
-  bottom: -7px;
+  top: -25px;
+  left: 180px;
 }
-
 .services-bck {
   font-size: 100px;
   bottom: -7px;
   left: -130px;
 }
-
 .contact-bck {
   font-size: 100px;
   top: -25px;
   left: 50%;
   transform: translateX(-50%);
-  white-space: nowrap;
 }
-
 .projects-bck {
   font-size: 100px;
   top: -25px;
   left: 50%;
   transform: translateX(-50%);
-  white-space: nowrap;
 }
+.tech-tools-bck {
+  font-size: 100px;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ------------------------------------------------------------- */
+/* TIMELINE + UTILITY EFFECTS                                    */
+/* ------------------------------------------------------------- */
 
 .timeline-dashed {
   background: repeating-linear-gradient(
     to bottom,
     transparent,
     transparent 8px,
-    rgba(255, 173, 0, 0.85) 8px,
-    rgba(255, 173, 0, 0.85) 16px
+    rgba(37, 99, 235, 0.85) 8px,
+    rgba(37, 99, 235, 0.85) 16px
   );
   opacity: 0.6;
 }
 
 .timeline-icon-3d {
-  box-shadow: 
-    0 4px 8px rgba(0, 0, 0, 0.3),
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(255, 173, 0, 0.3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transform: perspective(100px) rotateX(5deg);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .timeline-icon-3d:hover {
-  transform: perspective(100px) rotateX(0deg) scale(1.1);
-  box-shadow: 
-    0 6px 12px rgba(0, 0, 0, 0.4),
-    0 4px 8px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 173, 0, 0.5),
-    0 0 20px rgba(255, 173, 0, 0.3);
+  transform: perspective(100px) rotateX(0deg) scale(1.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 25px rgba(37, 99, 235, 0.45);
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
-}
-
-.tech-tools-bck {
-  font-size: 100px;
-  top: -25px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
+/* Infinite scroll animations */
 @keyframes scroll-left {
   0% {
     transform: translateX(0);
@@ -202,10 +383,48 @@ a {
     transform: translateX(-33.333%);
   }
 }
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
 
 @keyframes scroll-right {
   0% {
     transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.animate-scroll-right {
+  animation: scroll-right 30s linear infinite;
+}
+
+/* Arrow lines */
+.arrow-line-left,
+.arrow-line-right {
+  width: 48px;
+  height: 2px;
+  position: relative;
+  background: rgba(74, 118, 143, 0.5);
+}
+.arrow-line-left {
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.arrow-line-right {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 1rem));
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(calc(-50% - 1rem));
   }
   100% {
     transform: translateX(0);
@@ -220,18 +439,8 @@ a {
   animation: scroll-right 30s linear infinite;
 }
 
-.arrow-line-left,
-.arrow-line-right {
-  width: 48px;
-  height: 2px;
-  position: relative;
-  background: rgba(74, 118, 143, 0.5);
-}
-
-.arrow-line-left {
-  clip-path: polygon(100% 0, 0 50%, 100% 100%);
-}
-
-.arrow-line-right {
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+/* Pause animation on hover */
+.animate-scroll-left:hover,
+.animate-scroll-right:hover {
+  animation-play-state: paused;
 }
