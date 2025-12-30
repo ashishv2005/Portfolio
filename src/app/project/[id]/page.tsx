@@ -66,7 +66,7 @@ const projects: Project[] = [
     id: 2,
     title: "Chemical Selling",
     description:
-      "Chemical Selling is a full-scale eCommerce platform for managing chemical products with secure ordering, billing, and admin control. Chemical Selling is a full-scale eCommerce platform for managing chemical products with secure ordering, billing, and admin control. Chemical Selling is a full-scale eCommerce platform for managing chemical products with secure ordering, billing, and admin control. Chemical Selling is a full-scale eCommerce platform for managing chemical products with secure ordering, billing, and admin control.",
+      "Chemical Selling is a full-scale eCommerce platform for managing chemical products with secure ordering, billing, and admin control. Chemical selling is a system designed primarily for use to  buy chemical online for clients. This system is fully responsive or mobile friendly and have a good - looking user interface.",
     images: [
       "/projects/Chemical_Selling_1.jpg",
       "/projects/chemical_selling_home.jpeg",
